@@ -1,0 +1,264 @@
+/* ===== FAB TRIGGER ===== */
+.pomodoro-fab {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    z-index: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 18px 0 14px;
+    height: 52px;
+    border-radius: 50px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    cursor: pointer;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    backdrop-filter: blur(12px);
+}
+
+.pomodoro-fab:hover {
+    border-color: var(--border-accent);
+    box-shadow: 0 0 0 3px var(--accent-glow), 0 8px 32px rgba(0, 0, 0, 0.5);
+    transform: translateY(-2px);
+}
+
+.pomodoro-fab.running {
+    border-color: var(--accent);
+    background: linear-gradient(135deg, rgba(124, 90, 240, 0.2), rgba(168, 85, 247, 0.1));
+    animation: fab-pulse 2s ease-in-out infinite;
+}
+
+@keyframes fab-pulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 var(--accent-glow), 0 8px 32px rgba(0, 0, 0, 0.4);
+    }
+
+    50% {
+        box-shadow: 0 0 0 8px transparent, 0 8px 32px rgba(0, 0, 0, 0.4);
+    }
+}
+
+.pomodoro-fab-icon {
+    font-size: 1.25rem;
+    line-height: 1;
+}
+
+.pomodoro-fab-time {
+    font-size: 0.9rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--accent-light);
+    letter-spacing: 0.05em;
+}
+
+/* ===== PANEL ===== */
+.pomodoro-panel {
+    position: fixed;
+    bottom: 92px;
+    right: 28px;
+    z-index: 500;
+    width: 280px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    animation: panelIn 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes panelIn {
+    from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ===== PANEL HEADER ===== */
+.pomodoro-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.pomodoro-title {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    flex: 1;
+}
+
+.pomodoro-sessions {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-right: 10px;
+    background: var(--bg-glass);
+    border: 1px solid var(--border-color);
+    border-radius: 50px;
+    padding: 3px 9px;
+}
+
+.pomodoro-close {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 0.9rem;
+    padding: 4px;
+    border-radius: 6px;
+    transition: color 0.2s;
+    line-height: 1;
+}
+
+.pomodoro-close:hover {
+    color: var(--text-primary);
+}
+
+/* ===== MODE TABS ===== */
+.pomodoro-modes {
+    display: flex;
+    gap: 4px;
+    background: var(--bg-glass);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 4px;
+    margin-bottom: 20px;
+}
+
+.pomodoro-mode-btn {
+    flex: 1;
+    padding: 6px 4px;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 0.72rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Inter', sans-serif;
+    white-space: nowrap;
+}
+
+.pomodoro-mode-btn:hover {
+    color: var(--text-secondary);
+}
+
+.pomodoro-mode-btn.active {
+    background: var(--mode-color, var(--accent));
+    color: white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* ===== RING ===== */
+.pomodoro-ring-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.pomodoro-ring {
+    transform: rotate(-90deg);
+}
+
+.pomodoro-ring-bg {
+    fill: none;
+    stroke: var(--border-color);
+    stroke-width: 5;
+}
+
+.pomodoro-ring-fill {
+    fill: none;
+    stroke-width: 5;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 1s linear, stroke 0.3s;
+}
+
+.pomodoro-time-display {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+}
+
+.pomodoro-digits {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+    line-height: 1;
+}
+
+.pomodoro-mode-label {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+/* ===== CONTROLS ===== */
+.pomodoro-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.pomodoro-btn-reset {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--bg-glass);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pomodoro-btn-reset:hover {
+    background: var(--bg-card);
+    color: var(--text-primary);
+    transform: rotate(-45deg);
+}
+
+.pomodoro-btn-play {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: none;
+    color: white;
+    font-size: 1.3rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+.pomodoro-btn-play:hover {
+    transform: scale(1.08);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.4);
+}
